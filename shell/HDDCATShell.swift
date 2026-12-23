@@ -138,6 +138,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         window.center()
         window.setFrameAutosaveName("HDDCATMainWindow")   // remembers size/position
         window.makeKeyAndOrderFront(nil)
+        window.makeFirstResponder(webView)   // keyboard shortcuts work without a click first
         NSApp.activate(ignoringOtherApps: true)
 
         installSignalHandlers()

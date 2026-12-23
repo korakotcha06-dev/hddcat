@@ -4828,7 +4828,10 @@ function cmpClient(a, b) {
   return b.size - a.size;
 }
 
+let rowsLoaded = false;
+
 function renderLib() {
+  if (!rowsLoaded) return;   // keep the loading row; re-rendered when data lands
   const q = $("q").value.trim().toLowerCase();
   const fd = $("f-drive").value, ft = $("f-type").value;
   let rows = ROWS.filter(r =>
@@ -4943,9 +4946,7 @@ async function loadFolders() {
     return;
   }
   ROWS = res.rows;
-  const drives = [...new Set(ROWS.map(r => r.drive))].sort();
-  $("f-drive").innerHTML = `<option value="">ทุกไดรฟ์</option>` +
-    drives.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+  rowsLoaded = true;
   setSub("library", `${ROWS.length.toLocaleString()} งาน · ` +
     `${ROWS.reduce((t, r) => t + r.count, 0).toLocaleString()} ไฟล์ · ` +
     `${human(ROWS.reduce((t, r) => t + r.size, 0))} — คลิกแถวเพื่อดูไฟล์ข้างใน`);
@@ -5111,6 +5112,15 @@ $("home-q").addEventListener("input", () => {
    this the slower response repaints the cards with older mount state */
 let drivesSeq = 0;
 
+/* filled from the drive list, which lands seconds before the folder rows do -
+   a drive picked in that gap has to stick */
+function fillDriveFilter(drives) {
+  const sel = $("f-drive"), keep = sel.value;
+  sel.innerHTML = `<option value="">ทุกไดรฟ์</option>` + drives.map(d => d.label).sort()
+    .map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join("");
+  sel.value = drives.some(d => d.label === keep) ? keep : "";
+}
+
 function renderSideDrives(drives) {
   const pct = d => d.total_bytes ? d.free_bytes / d.total_bytes * 100 : 101;
   $("side-drives").innerHTML = drives.slice().sort((a, b) => pct(a) - pct(b)).map(d =>
@@ -5145,6 +5155,7 @@ async function loadDrives() {
   setSub("drives", `${res.drives.length} ลูกในคลัง` +
     (nLow ? ` · ${nLow} ลูกใกล้เต็ม` : "") + " — เรียงจากลูกที่ว่างน้อยที่สุด");
   renderSideDrives(res.drives);
+  fillDriveFilter(res.drives);
   renderScanRecent(res.drives);
   if (!res.drives.length) {
     $("drive-cards").innerHTML = `<div class="hint">ยังไม่มีไดรฟ์ใน catalog — ไปที่แท็บ "สแกน" เพื่อเริ่ม</div>`;
@@ -5681,6 +5692,7 @@ async function checkUpdate() {
   try {
     const res = await api("/api/update");
     if (!res.ok) return;
+    $("set-update").checked = !!res.enabled;
     if (res.available && res.enabled && sessionStorage.getItem("hddcat-update-dismissed") !== "1") {
       $("update-banner").hidden = false;
       $("ub-text").innerHTML = `🐈 มีเวอร์ชันใหม่ v${esc(res.latest)} — ${esc(res.notes || "")}`;
@@ -5698,7 +5710,7 @@ $("ub-skip").addEventListener("click", async (e) => {
   await api("/api/update", {method: "POST", headers: {"Content-Type": "application/json"},
     body: JSON.stringify({action: "disable"})});
   $("update-banner").hidden = true;
-  loadSettings();
+  $("set-update").checked = false;
 });
 
 $("ub-apply").addEventListener("click", async () => {
@@ -5768,10 +5780,6 @@ $("version-chip").addEventListener("click", async () => {
 });
 
 /* ---------- settings ---------- */
-async function loadSettings() {
-  const res = await api("/api/update");
-  if (res.ok) $("set-update").checked = !!res.enabled;
-}
 $("set-update").addEventListener("change", async e => {
   const res = await api("/api/update", {method: "POST", headers: {"Content-Type": "application/json"},
     body: JSON.stringify({action: e.target.checked ? "enable" : "disable"})});
@@ -5787,7 +5795,6 @@ $("set-check").addEventListener("click", () => $("version-chip").click());
   pollJobs();
   pollVolumes();
   checkUpdate();
-  loadSettings();
   const h = location.hash.slice(1);
   if (h && document.querySelector('.tab-btn[data-tab="' + h + '"]')) gotoTab(h);
   if (location.hash === "#demo-toast") {
