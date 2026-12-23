@@ -37,7 +37,7 @@ WORKFLOW
   5. `export-obsidian` writes one markdown note per drive into your vault so
      you can browse/search the catalog from Obsidian itself.
 """
-__version__ = "1.6.1"
+__version__ = "1.7.0"
 
 import argparse
 import base64
