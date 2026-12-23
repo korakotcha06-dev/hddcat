@@ -75,6 +75,14 @@ private func errorPage(title: String, detail: String) -> String {
 
 // MARK: - app delegate
 
+/// An invisible strip that drags the window, and zooms it on double-click,
+/// the way a title bar would.
+final class DragStrip: NSView {
+    override func mouseDown(with event: NSEvent) {
+        if event.clickCount == 2 { window?.performZoom(nil) } else { window?.performDrag(with: event) }
+    }
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate {
 
     private var window: NSWindow!
@@ -93,6 +101,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
     func applicationDidFinishLaunching(_ note: Notification) {
         let cfg = WKWebViewConfiguration()
         cfg.websiteDataStore = .default()   // persistent, so the UI keeps its own prefs
+        // tells the page it sits under a transparent title bar (leave room for the traffic lights)
+        cfg.userContentController.addUserScript(WKUserScript(
+            source: "document.documentElement.classList.add('in-shell')",
+            injectionTime: .atDocumentEnd, forMainFrameOnly: true))
         webView = WKWebView(frame: NSRect(x: 0, y: 0, width: 1280, height: 840),
                             configuration: cfg)
         webView.navigationDelegate = self
@@ -102,19 +114,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         }
 
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1280, height: 840),
-                          styleMask: [.titled, .closable, .miniaturizable, .resizable],
+                          styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                           backing: .buffered, defer: false)
         window.title = "HDDCAT"
-        // no visible title text - the web UI has its own floating navbar, and a
-        // second header stacked on top of it looks like a browser
+        // no visible title bar: the web UI draws its own sidebar and toolbar, and
+        // the traffic lights float over the sidebar
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.backgroundColor = .white
         window.minSize = NSSize(width: 960, height: 600)
-        window.contentView = webView
+        // the web view swallows mouse events, so give the window two places to be
+        // dragged by: the top of the sidebar and the toolbar's title
+        let content = NSView(frame: webView.frame)
+        webView.autoresizingMask = [.width, .height]
+        content.addSubview(webView)
+        for (x, width, height) in [(0.0, 220.0, 44.0), (220.0, 260.0, 56.0)] {
+            let strip = DragStrip(frame: NSRect(x: x, y: content.frame.height - height,
+                                                width: width, height: height))
+            strip.autoresizingMask = [.minYMargin]
+            content.addSubview(strip)
+        }
+        window.contentView = content
         window.center()
         window.setFrameAutosaveName("HDDCATMainWindow")   // remembers size/position
         window.makeKeyAndOrderFront(nil)
+        window.makeFirstResponder(webView)   // keyboard shortcuts work without a click first
         NSApp.activate(ignoringOtherApps: true)
 
         installSignalHandlers()
