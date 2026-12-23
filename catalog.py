@@ -3899,50 +3899,6 @@ body {
 }
 h1,h2,h3,h4 { font-family: var(--font-primary); color: var(--color-heading-1); }
 
-/* ---- top bar ---- */
-.topbar { position: sticky; top: 0; z-index: 10; padding: 10px 20px;
-  background: transparent; }
-.topbar-inner {
-  max-width: 1280px; margin: 0 auto; height: 60px;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 0 10px 0 22px;
-  background: rgba(255, 255, 255, 0.68);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(102, 51, 238, 0.10);
-  border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(5, 1, 28, 0.06);
-}
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand-mark { width: 32px; height: 32px; border-radius: 9px;
-  background: linear-gradient(135deg, var(--color-primary), #9B7BFF);
-  display: inline-flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 12px rgba(102, 51, 238, 0.35); }
-.brand-word { font-family: var(--font-primary); font-size: 19px; font-weight: var(--p-medium);
-  color: var(--color-heading-1); }
-.brand-word b { font-weight: var(--p-bold); color: var(--color-primary); }
-.tabs { display: flex; gap: 26px; }
-.tab-btn { font-family: var(--font-primary); font-weight: var(--p-medium); font-size: 15px;
-  color: var(--color-title-nav); background: transparent; border: none; padding: 8px 2px;
-  cursor: pointer; position: relative; transition: var(--transition); }
-.tab-btn:hover { color: var(--color-primary); }
-.tab-btn.active { color: var(--color-primary); font-weight: var(--p-semi-bold); }
-.tab-btn.active::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%);
-  bottom: -2px; width: 18px; height: 3px; border-radius: 3px; background: var(--color-primary); }
-.topbar-right { display: flex; align-items: center; gap: 12px; }
-.stat-chip { font-size: 12px; color: var(--color-title); white-space: nowrap;
-  background: rgba(5, 1, 28, 0.045); border-radius: 20px; padding: 7px 14px; }
-.stat-chip:empty { display: none; }
-.btn-scan-top { padding: 11px 24px; font-size: 14px; }
-@media (max-width: 1100px) { .stat-chip { display: none; } }
-@media (max-width: 900px) {
-  .tabs { gap: 14px; overflow-x: auto; }
-  .btn-scan-top { display: none; }
-}
-
-main { max-width: 1280px; margin: 0 auto; padding: 24px 28px 80px; }
-section.view { display: none; }
-section.view.active { display: block; }
-
 /* ---- buttons (Flowbit .rts-btn style) ---- */
 .btn {
   font-family: var(--font-primary); font-weight: var(--p-medium); font-size: 15px;
@@ -3982,7 +3938,7 @@ thead th {
   font-family: var(--font-primary); font-weight: var(--p-semi-bold); font-size: 13px;
   text-align: left; color: var(--color-heading-1);
   background: var(--color-bg-1); border-bottom: 1px solid var(--color-border);
-  padding: 10px 12px; white-space: nowrap; position: sticky; top: 80px;
+  padding: 10px 12px; white-space: nowrap; position: sticky; top: 56px;
 }
 tbody td { padding: 8px 12px; border-bottom: 1px solid rgba(255, 219, 191, 0.45);
   vertical-align: top; }
@@ -4081,9 +4037,6 @@ tr.detail td { background: var(--color-bg-1); padding: 12px 20px 16px; }
   background: rgba(102, 51, 238, 0.09); border-radius: 20px; padding: 3px 9px; }
 .home-panel h2 .pill.alert { color: var(--color-danger); background: rgba(255, 0, 3, 0.08); }
 .mcp-panel { margin-top: 12px; }
-.mcp-line { text-align: center; font-size: 13px; color: var(--counter-title); margin-top: 16px; }
-.mcp-line button { font: inherit; font-weight: var(--p-semi-bold); color: var(--color-primary);
-  background: none; border: none; cursor: pointer; padding: 0; }
 .mcp-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
 .mcp-row code { flex: 1 1 320px; min-width: 0; overflow-x: auto; white-space: nowrap;
   font-size: 12.5px; padding: 10px 12px; border-radius: 10px;
@@ -4115,45 +4068,6 @@ tr.detail td { background: var(--color-bg-1); padding: 12px 20px 16px; }
 .home-first h1 { font-family: var(--font-primary); font-weight: var(--p-bold);
   font-size: 25px; margin: 14px 0 8px; color: var(--color-heading-1); }
 .home-first p { font-size: 14px; color: var(--counter-title); line-height: 1.75; margin-bottom: 22px; }
-
-/* ---- page heading (every tab but home) ---- */
-.ph { margin: 0 0 18px; }
-.ph .tag { display: inline-block; font-family: var(--font-primary); font-size: 12px;
-  font-weight: var(--p-semi-bold); color: var(--color-primary); line-height: 1;
-  background: rgba(102, 51, 238, 0.09); border-radius: 30px; padding: 7px 14px; }
-.ph h1 { font-weight: var(--p-bold); font-size: 34px; line-height: 1.35; margin-top: 8px; }
-.ph p { font-size: 14px; color: var(--counter-title); margin-top: 2px; }
-
-/* ---- home hero ---- */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
-  align-items: center; gap: 24px; }
-.hero h1 { font-weight: var(--p-bold); font-size: clamp(34px, 4vw, 50px); line-height: 1.25; }
-.hero h1 b { display: block; color: var(--color-primary); }
-.hero p { color: var(--counter-title); margin: 8px 0 14px; }
-.hero img { display: block; width: 100%; height: 246px; object-fit: cover; border-radius: 28px; }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center;
-  margin: 20px 0; gap: 8px; }
-.stats b { display: block; font-family: var(--font-primary); font-size: 40px; line-height: 1.2;
-  color: var(--color-primary); font-variant-numeric: tabular-nums; }
-.stats span { font-size: 13px; color: var(--counter-title); }
-
-/* ---- drives / scan layout ---- */
-#drive-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
-.scan-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
-  gap: 18px; align-items: start; }
-.scan-cols.solo { grid-template-columns: minmax(0, 760px); }
-.scan-cols > .panel { margin-top: 0; max-width: none; }
-
-@media (max-width: 1000px) {
-  #drive-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero, .scan-cols { grid-template-columns: minmax(0, 1fr); }
-  .hero img { height: 180px; }
-}
-@media (max-width: 640px) {
-  #drive-cards { grid-template-columns: minmax(0, 1fr); }
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .stats b { font-size: 30px; }
-}
 
 /* ---- reclaim space tab ---- */
 .rc-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -4293,7 +4207,7 @@ details.dgroup ul { list-style: none; padding: 4px 18px 12px; font-size: 13px; }
 details.dgroup li { padding: 3px 0; overflow-wrap: anywhere; }
 
 /* ---- drive plug-in toasts ---- */
-#drive-toasts { position: fixed; top: 92px; right: 20px; z-index: 50;
+#drive-toasts { position: fixed; top: 68px; right: 20px; z-index: 50;
   display: flex; flex-direction: column; gap: 10px; max-width: 360px; }
 .toast { background: var(--color-white); border: 1px solid var(--color-primary);
   border-radius: var(--radius-card); box-shadow: var(--shadow-card);
@@ -4322,40 +4236,203 @@ details.dgroup li { padding: 3px 0; overflow-wrap: anywhere; }
 .update-banner .ub-skip { font-size: 12.5px; color: var(--counter-title);
   text-decoration: underline; cursor: pointer; white-space: nowrap; }
 
-/* ---- version chip (persistent, all tabs) ---- */
-#version-chip { position: fixed; bottom: 14px; right: 16px; z-index: 40;
-  display: inline-flex; align-items: center; gap: 6px;
-  font-family: inherit; font-size: 11.5px; color: var(--counter-title);
-  background: rgba(255,255,255,.8); border: 1px solid var(--color-border);
-  border-radius: 20px; padding: 6px 12px; cursor: pointer;
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-#version-chip:hover { border-color: var(--color-primary); color: var(--color-primary); }
-#version-chip.vc-available { color: var(--color-primary); border-color: var(--color-primary); }
+/* ================= macOS window layout ================= */
+:root { --color-home-bg: #F6F6F8; --color-border: #E3E3E8; --color-bg-1: #FAFAFB;
+  --radius-card: 10px; --radius-btn: 8px; --shadow-card: none; --counter-title: #6E6E73; }
+[hidden] { display: none !important; }
+body { font-size: 14px; }
+.sidebar { position: fixed; inset: 0 auto 0 0; width: 220px; display: flex; flex-direction: column;
+  padding: 14px 10px 10px; background: #ECEAF1; border-right: 1px solid #D8D6DE; z-index: 20;
+  user-select: none; -webkit-user-select: none; }
+html.in-shell .sidebar { padding-top: 46px; }   /* room for the traffic lights */
+.brand { display: flex; align-items: center; gap: 9px; padding: 0 10px 16px; }
+.brand-mark { width: 26px; height: 26px; border-radius: 7px; display: inline-flex;
+  align-items: center; justify-content: center; background: var(--color-primary); }
+.brand-mark svg { width: 18px; }
+.brand-word { font-family: var(--font-primary); font-size: 16px; font-weight: var(--p-medium);
+  color: var(--color-heading-1); }
+.brand-word b { color: var(--color-primary); font-weight: var(--p-bold); }
+.side-h { font-size: 11px; font-weight: var(--p-semi-bold); color: var(--counter-title); padding: 0 10px 6px; }
+.tab-btn, .side-drive { display: flex; align-items: center; gap: 10px; width: 100%; border: none;
+  background: transparent; font: inherit; font-size: 13px; color: #1D1D1F; text-align: left;
+  padding: 7px 10px; border-radius: 7px; cursor: pointer; }
+.tab-btn svg { color: var(--color-primary); flex: none; }
+.tab-btn:hover, .side-drive:hover { background: rgba(5, 1, 28, 0.05); }
+.tab-btn.active { background: #DAD6E4; font-weight: var(--p-semi-bold); }
+.side-drives { flex: 1; min-height: 0; overflow-y: auto; margin-top: 22px; }
+.side-drive { padding: 5px 10px; }
+.side-drive svg { color: var(--counter-title); flex: none; }
+.side-drive span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-drive i { width: 6px; height: 6px; border-radius: 3px; background: #AEAEB2; flex: none; }
+.side-drive i.bad { background: #D70015; }
+.side-foot { display: flex; align-items: center; gap: 6px; padding-top: 8px; }
+.side-foot .tab-btn { flex: 1; width: auto; }
+#version-chip { border: none; background: transparent; font: inherit; font-size: 11px;
+  color: var(--counter-title); cursor: pointer; padding: 6px; }
+#version-chip:hover, #version-chip.vc-available { color: var(--color-primary); }
+
+.app-main { margin-left: 220px; }
+.toolbar { position: sticky; top: 0; z-index: 10; height: 56px; display: flex; align-items: center;
+  gap: 12px; padding: 0 16px 0 24px; background: rgba(251, 251, 252, 0.92);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--color-border); }
+.tb-head { flex: 1; min-width: 0; }
+#tb-title { font-family: var(--font-primary); font-weight: var(--p-bold); font-size: 15px; color: var(--color-heading-1); }
+#tb-sub { font-size: 11px; color: var(--counter-title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-search { display: flex; align-items: center; gap: 7px; width: 240px; height: 28px; padding: 0 8px;
+  background: #EFEFF2; border-radius: 7px; color: var(--counter-title); }
+.tb-search:focus-within { box-shadow: 0 0 0 3px rgba(102, 51, 238, 0.3); }
+.tb-search #q { flex: 1; width: 0; min-width: 0; border: none; background: transparent; outline: none; font: inherit;
+  font-size: 13px; color: var(--color-title); }
+.tb-search kbd { font: inherit; font-size: 11px; color: #AEAEB2; }
+body[data-tab=home] .tb-search, body[data-tab=settings] .tb-search { display: none; }
+main { max-width: 1100px; margin: 0 auto; padding: 18px 24px 60px; }
+section.view { display: none; }
+section.view.active { display: block; }
+
+.btn { font-family: inherit; font-size: 13px; font-weight: var(--p-semi-bold); letter-spacing: 0;
+  padding: 7px 16px; border-radius: 7px; justify-content: center; }
+.btn:hover { transform: none; }
+.btn.btn-border { background: var(--color-white); color: #1D1D1F; border-color: #D2D2D7; }
+.btn.btn-border:hover { background: #F4F4F6; }
+input[type=text], select { font-size: 13px; padding: 6px 10px; border-radius: 7px; border-color: #D2D2D7; }
+.seg { display: inline-flex; background: #E9E9ED; border-radius: 8px; padding: 2px; }
+.seg button { border: none; background: transparent; font: inherit; font-size: 12px; color: #1D1D1F;
+  padding: 4px 18px; border-radius: 6px; cursor: pointer; }
+.seg button.on { background: var(--color-white); font-weight: var(--p-semi-bold); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.col { max-width: 764px; margin: 0 auto; }
+.col > * + * { margin-top: 18px; }
+
+/* home */
+.hero { position: relative; display: flex; align-items: center; min-height: 230px; margin: -18px -24px 0; padding: 18px 28px; }
+.hero-copy { position: relative; z-index: 1; width: 520px; max-width: 100%; }
+.hero h1 { font-weight: var(--p-bold); font-size: 38px; line-height: 1.3; }
+.hero h1 b { display: block; color: var(--color-primary); }
+.hero p { color: var(--counter-title); margin: 6px 0 12px; }
+.hero img { position: absolute; top: 0; right: 0; height: 100%; width: 62%; object-fit: cover; object-position: center;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(0deg, transparent, #000 14%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(0deg, transparent, #000 14%);
+  mask-composite: intersect; }
+.hero .searchbox input { border-radius: 10px; padding: 12px 16px 12px 46px; font-size: 14px; border-color: #D2D2D7; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 16px 0; background: var(--color-white);
+  border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+.stats > div { padding: 14px 22px; }
+.stats > div + div { border-left: 1px solid var(--color-border); }
+.stats b { display: block; font-family: var(--font-primary); font-size: 32px; line-height: 1.25;
+  color: var(--color-primary); font-variant-numeric: tabular-nums; }
+.stats span { font-size: 12px; color: var(--counter-title); }
+.home-cols { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.home-side > * + * { margin-top: 16px; }
+.home-panel h2 { font-size: 14px; }
+#home-space .mini-row { padding: 15px 0; }
+#home-space .mini-name { flex: 0 0 120px; }
+#home-space .mini-bar { flex: 1; width: auto; }
+#home-space .mini-meta { min-width: 84px; text-align: right; }
+.clean-card { background: #17102E; border-radius: var(--radius-card); padding: 18px 22px; color: #C9C7D6; }
+.clean-card span { display: block; font-size: 12px; font-weight: var(--p-semi-bold); color: #B9A4FF; }
+.clean-card b { display: block; font-family: var(--font-primary); font-size: 22px; color: #fff; margin-top: 4px; }
+.clean-card p { font-size: 13px; margin: 6px 0 14px; }
+.clean-card button { font: inherit; font-size: 13px; font-weight: var(--p-semi-bold); border: none; border-radius: 7px;
+  background: #fff; color: var(--color-secondary); padding: 8px 18px; cursor: pointer; }
+.home-side .mini-row .mini-meta:nth-child(2) { display: none; }
+
+/* library table */
+.controls { margin: 0 0 12px; }
+#lib-stats { margin-left: auto; }
+tbody tr:nth-child(even) { background: #F4F4F6; }
+thead th { font-size: 11px; color: var(--counter-title); background: var(--color-white); }
+tbody td { border-bottom: none; }
+
+/* drives */
+#drive-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 0; }
+.card.danger { border-color: var(--color-border); box-shadow: none; }
+.card-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+.card-ic { width: 44px; height: 44px; flex: none; border-radius: 10px; background: #EDE8FD; color: var(--color-primary);
+  display: inline-flex; align-items: center; justify-content: center; }
+.card-ic svg { width: 24px; height: 24px; stroke-width: 1.3; }
+.card-name { flex: 1; min-width: 0; }
+.card .card-name h3 { font-size: 16px; overflow-wrap: anywhere; }
+.card .card-name .scanned { margin-top: 0; }
+.card .free-line { margin: 0; font-size: 13px; white-space: nowrap; }
+.card .free-line.ok { color: var(--counter-title); }
+.stats-line { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; margin-top: 12px; }
+.btn-go { border-radius: 7px; border-color: #D2D2D7; color: #1D1D1F; }
+.card-del { color: #D70015; }
+
+/* scan + settings */
+.panel { margin-top: 0; max-width: none; padding: 20px 22px; }
+.col .panel { margin-top: 18px; }
+.vol-box { background: #F3F0FD; border: 1.5px solid #BFB0F5; border-radius: 14px; padding: 24px; text-align: center; }
+#scan-vols { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.vol { font: inherit; font-size: 13px; border: 1px solid #D2D2D7; border-radius: 7px; background: #fff; padding: 7px 16px; cursor: pointer; }
+.field { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.field span { width: 84px; flex: none; font-size: 13px; }
+.field input { flex: 1; min-width: 0; }
+.field-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-left: 96px; }
+.group-h { font-size: 13px; }
+.col > .group { margin-top: 8px; }
+.group { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 0 22px; }
+.row-set { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+.row-set + .row-set { border-top: 1px solid var(--color-border); }
+.row-set code { overflow-wrap: anywhere; font-size: 12.5px; }
+.switch { appearance: none; -webkit-appearance: none; width: 40px; height: 24px; border-radius: 12px; background: #D2D2D7;
+  position: relative; cursor: pointer; flex: none; }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 10px;
+  background: #fff; transition: left .2s; }
+.switch:checked { background: var(--color-primary); }
+.switch:checked::after { left: 18px; }
+
+/* reclaim */
+.rc-tabs { margin-bottom: 16px; }
+.rc-hero { margin-bottom: 14px; }
+.rc-filters select, .rc-filters input, .rc-toggle, .rc-toggle button { border-radius: 7px; }
+
+@media (max-width: 1100px) {
+  .home-cols { grid-template-columns: minmax(0, 1fr); }
+  #drive-cards { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy { width: 420px; }
+}
+@media (max-width: 760px) {
+  .sidebar { width: 62px; }
+  .sidebar .tab-btn span, .side-drives, .brand-word, .side-h, #version-chip, .tb-search kbd { display: none; }
+  .app-main { margin-left: 62px; }
+  .tb-search { width: 150px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .hero img { display: none; }
+}
 </style>
 <link rel="stylesheet" href="/theme.css">
 </head>
-<body>
+<body data-tab="home">
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
+<aside class="sidebar">
+  <div class="brand">
       <span class="brand-mark" aria-hidden="true">
         <svg width="22" height="16" viewBox="0 0 32 22" fill="#fff"><rect x="2" y="16.5" width="28" height="3.5" rx="1.75" opacity=".45"/><path d="M6.3 16.5c-1.9 0-3.3-1.3-3.3-3 0-.9.6-1.6 1.4-1.9C5.3 8 8.6 5.4 12.6 5.4c2.3 0 4.4.85 5.9 2.2l.5-2.3c.07-.33.5-.42.7-.15l1.6 2.1c.5-.1 1-.1 1.5-.02l1.7-2c.22-.26.64-.15.7.18l.4 2.35c1.3.9 2.1 2.3 2.1 3.9 0 1.4-.63 2.68-1.66 3.58.04.15.06.3.06.47 0 .95-.83 1.72-1.85 1.72H6.3z"/></svg>
       </span>
       <span class="brand-word">HDD<b>CAT</b></span>
-    </div>
-    <nav class="tabs">
-      <button class="tab-btn active" data-tab="home">หน้าแรก</button>
-      <button class="tab-btn" data-tab="library">คลังงาน</button>
-      <button class="tab-btn" data-tab="drives">ไดรฟ์</button>
-      <button class="tab-btn" data-tab="scan">สแกน</button>
-      <button class="tab-btn" data-tab="reclaim">เคลียร์พื้นที่</button>
-    </nav>
-    <div class="topbar-right">
-      <span class="stat-chip" id="db-info"></span>
-      <button class="btn btn-scan-top" id="topbar-scan">สแกนไดรฟ์</button>
-    </div>
   </div>
+  <nav class="tabs">
+    <div class="side-h">คลัง</div>
+    <button class="tab-btn active" data-tab="home"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7 L8 2 L14 7 L14 14 L2 14 Z"/></svg><span>หน้าแรก</span></button>
+    <button class="tab-btn" data-tab="library"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4 L6 4 L7.5 5.5 L14.5 5.5 L14.5 13 L1.5 13 Z"/></svg><span>คลังงาน</span></button>
+    <button class="tab-btn" data-tab="drives"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5 L14 5 L14 11 L2 11 Z M11 8 L12 8"/></svg><span>ไดรฟ์</span></button>
+    <button class="tab-btn" data-tab="scan"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2 L8 10 M4.5 7 L8 10.5 L11.5 7 M2.5 14 L13.5 14"/></svg><span>สแกน</span></button>
+    <button class="tab-btn" data-tab="reclaim"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 L13 4.5 M6 4.5 L6 2.5 L10 2.5 L10 4.5 M4.5 4.5 L5 14 L11 14 L11.5 4.5"/></svg><span>เคลียร์พื้นที่</span></button>
+  </nav>
+  <div class="side-drives"><div class="side-h">ไดรฟ์</div><div id="side-drives"></div></div>
+  <div class="side-foot">
+    <button class="tab-btn" data-tab="settings"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5 L14 5 M2 11 L14 11 M10 3 L10 7 M6 9 L6 13"/></svg><span>ตั้งค่า</span></button>
+    <button id="version-chip" title="กดเพื่อเช็คอัปเดต">v{{VERSION}}</button>
+  </div>
+</aside>
+<div class="app-main">
+<header class="toolbar">
+  <div class="tb-head"><div id="tb-title">หน้าแรก</div><div id="tb-sub"></div></div>
+  <label class="tb-search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" id="q" placeholder="ค้นหาไฟล์ทุกไดรฟ์" autocomplete="off" spellcheck="false"><kbd>⌘F</kbd>
+  </label>
+  <button class="btn" id="topbar-scan">สแกนไดรฟ์</button>
 </header>
 <div id="update-banner" class="update-banner" hidden>
   <span class="ub-icon" aria-hidden="true">🐈</span>
@@ -4367,7 +4444,6 @@ details.dgroup li { padding: 3px 0; overflow-wrap: anywhere; }
   </span>
 </div>
 <div id="drive-toasts"></div>
-<button id="version-chip" title="กดเพื่อเช็คอัปเดต">HDDCAT v{{VERSION}} · เช็คอัปเดต</button>
 
 <main>
 
@@ -4385,14 +4461,14 @@ details.dgroup li { padding: 3px 0; overflow-wrap: anywhere; }
 
   <div id="home-dash" hidden>
     <div class="hero">
-      <div>
+      <div class="hero-copy">
         <h1>ไฟล์ทุกชิ้น<b>ค้นเจอในที่เดียว</b></h1>
         <p>ค้นได้ทุกไดรฟ์ แม้ไม่ได้เสียบอยู่</p>
         <div class="searchbox">
           <span class="sb-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
           <input type="text" id="home-q" autocomplete="off" spellcheck="false"
-                 placeholder="ค้นหาไฟล์จากทุกไดรฟ์ — พิมพ์อย่างน้อย 2 ตัวอักษร">
+                 placeholder="ค้นหาชื่อไฟล์ เช่น interview_A001.mov">
         </div>
       </div>
       <img src="/hero.jpg" alt="">
@@ -4411,38 +4487,25 @@ details.dgroup li { padding: 3px 0; overflow-wrap: anywhere; }
         <h2>พื้นที่ไดรฟ์ <span class="pill" id="home-space-pill" hidden></span></h2>
         <div id="home-space"></div>
       </div>
-      <div class="home-panel">
-        <h2>สแกนล่าสุด</h2>
-        <div id="home-recent"></div>
+      <div class="home-side">
+        <div class="clean-card">
+          <span>เคลียร์พื้นที่</span>
+          <b id="clean-title">ดูว่าอะไรกินที่</b>
+          <p>ดูไฟล์ขยะ ไฟล์ซ้ำ และแผนย้ายของ</p>
+          <button id="home-clean">ดูแผนเคลียร์ →</button>
+        </div>
+        <div class="home-panel">
+          <h2>สแกนล่าสุด</h2>
+          <div id="home-recent"></div>
+        </div>
       </div>
-    </div>
-
-    <p class="mcp-line" id="mcp-line" hidden>ถามคลังนี้ด้วยภาษาคนได้ผ่าน Claude —
-      <button id="mcp-toggle" aria-expanded="false" aria-controls="mcp-panel">ตั้งค่าการต่อ AI →</button></p>
-    <div class="home-panel mcp-panel" id="mcp-panel" hidden>
-      <h2>ถามคลังนี้จาก AI ผู้ช่วย <span class="pill" id="mcp-state"></span></h2>
-      <p class="home-note" style="margin:0 0 12px">ถ้าคุณใช้ <b>Claude</b> อยู่แล้ว ต่อได้ในขั้นตอนเดียว
-        แล้วถามเป็นภาษาคนได้เลยว่า “ไดรฟ์ไหนใกล้เต็ม” หรือ “งานลูกค้ารายนี้อยู่ไดรฟ์ไหน” —
-        ทุกอย่างรันในเครื่องคุณ ไม่มีอะไรถูกส่งออกไปไหน</p>
-      <div class="mcp-row">
-        <code id="mcp-cmd">…</code>
-        <button class="btn btn-border" id="mcp-copy">คัดลอกคำสั่ง</button>
-      </div>
-      <div class="mcp-row" id="mcp-desktop-row" hidden>
-        <span class="home-note">ใช้ Claude Desktop อยู่ ตั้งค่าให้อัตโนมัติได้เลย (สำรองไฟล์เดิมไว้ให้)</span>
-        <button class="btn" id="mcp-desktop">ตั้งค่าให้ Claude Desktop</button>
-      </div>
-      <div id="mcp-msg" class="home-note"></div>
     </div>
   </div>
 </section>
 
 <!-- ================= LIBRARY ================= -->
 <section class="view" id="view-library">
-  <div class="ph"><span class="tag">คลังงาน</span><h1>งานทั้งหมดของคุณ</h1>
-    <p id="lib-sub">คลิกแถวเพื่อดูไฟล์ข้างใน</p></div>
   <div class="controls">
-    <input type="text" id="q" placeholder="ค้นหา client / งาน / ชื่อไฟล์ ..." autocomplete="off">
     <select id="f-drive"><option value="">ทุกไดรฟ์</option></select>
     <select id="f-type">
       <option value="">ทุกประเภท</option>
@@ -4450,15 +4513,16 @@ details.dgroup li { padding: 3px 0; overflow-wrap: anywhere; }
       <option value="asset">asset (ใช้ร่วม)</option>
       <option value="other">other</option>
     </select>
-    <button class="btn btn-border on" id="sort-client">เรียง client→วันที่</button>
-    <button class="btn btn-border" id="sort-size">เรียงตามขนาด</button>
     <span class="hint" id="lib-stats"></span>
+    <div class="seg">
+      <button class="btn-border on" id="sort-client">ลูกค้า → วันที่</button>
+      <button class="btn-border" id="sort-size">ขนาด</button>
+    </div>
   </div>
   <div class="tbl-wrap">
     <table>
       <thead><tr>
-        <th>ไดรฟ์</th><th>client</th><th>งาน</th>
-        <th>วันที่</th>
+        <th>งาน</th><th>ลูกค้า</th><th>ไดรฟ์</th><th class="num">ปีไฟล์</th>
         <th class="num">ไฟล์</th><th class="num">ขนาด</th>
       </tr></thead>
       <tbody id="lib-body"><tr><td colspan="6" class="muted">กำลังโหลดข้อมูล...</td></tr></tbody>
@@ -4469,43 +4533,35 @@ details.dgroup li { padding: 3px 0; overflow-wrap: anywhere; }
 
 <!-- ================= DRIVES ================= -->
 <section class="view" id="view-drives">
-  <div class="ph"><span class="tag">ไดรฟ์</span><h1>ชั้นวางไดรฟ์ของคุณ</h1>
-    <p id="drives-sub">เรียงจากลูกที่ว่างน้อยที่สุด</p></div>
   <div class="cards" id="drive-cards"></div>
 </section>
 
 <!-- ================= SCAN ================= -->
 <section class="view" id="view-scan">
-  <div class="ph"><span class="tag">สแกน</span><h1>เพิ่มไดรฟ์เข้าคลัง</h1>
-    <p>อ่านแค่รายชื่อไฟล์ ไม่แก้ไขอะไรในไดรฟ์</p></div>
-  <div class="scan-cols solo" id="scan-cols">
-  <div class="panel">
-    <h2>สแกนไดรฟ์</h2>
-    <p class="desc">เสียบ HDD แล้วใส่ path (เช่น /Volumes/WD-4TB-01) กับ label ประจำลูก
-      (label เดิม = ทับข้อมูลเก่าของลูกนั้น)</p>
-    <div class="form-row">
-      <input type="text" id="scan-path" list="volumes" placeholder="/Volumes/..." autocomplete="off">
+  <div class="col">
+    <div class="vol-box">
+      <b>ไดรฟ์ที่เสียบอยู่ตอนนี้</b>
+      <div id="scan-vols"><span class="hint">ยังไม่พบไดรฟ์ — เสียบ HDD แล้วรอสักครู่</span></div>
+    </div>
+    <div class="panel">
+      <label class="field"><span>ตำแหน่ง</span>
+        <input type="text" id="scan-path" list="volumes" placeholder="/Volumes/..." autocomplete="off"></label>
       <datalist id="volumes"></datalist>
+      <label class="field"><span>ชื่อไดรฟ์</span>
+        <input type="text" id="scan-label" placeholder="เช่น WD-4TB-01" autocomplete="off"></label>
+      <div class="field-foot"><span class="hint">ใช้ชื่อเดิม = เขียนทับข้อมูลเก่าของไดรฟ์ลูกนั้น</span>
+        <button class="btn" id="scan-btn">เริ่มสแกน</button></div>
+      <div class="progress-box" id="scan-progress"></div>
     </div>
-    <div class="form-row">
-      <input type="text" id="scan-label" placeholder="label เช่น WD-4TB-01" autocomplete="off">
-      <button class="btn" id="scan-btn">เริ่มสแกน</button>
+    <div class="home-panel" id="scan-recent-panel" hidden>
+      <h2>สแกนล่าสุด</h2>
+      <div id="scan-recent"></div>
     </div>
-    <div class="progress-box" id="scan-progress"></div>
-  </div>
-  <div class="home-panel" id="scan-recent-panel" hidden>
-    <h2>สแกนล่าสุด</h2>
-    <div id="scan-recent"></div>
-  </div>
   </div>
 </section>
 
 <!-- ================= RECLAIM SPACE ================= -->
 <section class="view" id="view-reclaim">
-
-  <div class="ph"><span class="tag">เคลียร์พื้นที่</span><h1>คืนพื้นที่ให้ไดรฟ์</h1>
-    <p>HDDCAT <b>ไม่ลบไฟล์ให้</b> — ชี้เป้าและทำรายการให้ตรวจก่อนลบเอง
-      คำนวณจากข้อมูลใน catalog ไม่ได้เปิดอ่านไฟล์จริง</p></div>
 
   <div class="rc-hero">
     <div class="kpi"><div class="kpi-num" id="rc-kpi-junk">—</div>
@@ -4516,8 +4572,15 @@ details.dgroup li { padding: 3px 0; overflow-wrap: anywhere; }
       <div class="kpi-label">ชนิดไฟล์ที่กินที่สุด</div></div>
   </div>
 
+  <div class="seg rc-tabs">
+    <button class="on" data-pane="big">ใหญ่และเก่า</button>
+    <button data-pane="junk">Cache / ขยะ</button>
+    <button data-pane="dup">ไฟล์ซ้ำ</button>
+    <button data-pane="plan">แผนย้ายของ</button>
+  </div>
+
   <!-- 1. junk -->
-  <div class="rc-sec" id="rc-junk-sec">
+  <div class="rc-sec" data-pane="junk" hidden>
     <h2>ของที่ลบได้ (cache / ไฟล์ขยะ)</h2>
     <p class="desc">โปรแกรมตัดต่อสร้างไฟล์พวกนี้ขึ้นมาใหม่ได้เอง —
       <span class="tier safe">ลบได้</span> คือสร้างใหม่ได้แน่นอน ·
@@ -4528,7 +4591,7 @@ details.dgroup li { padding: 3px 0; overflow-wrap: anywhere; }
   </div>
 
   <!-- 2. big + old -->
-  <div class="rc-sec">
+  <div class="rc-sec" data-pane="big">
     <h2>ใหญ่และไม่ได้แตะมานาน</h2>
     <p class="desc">เรียงตาม “ลบแล้วคืนพื้นที่ได้เท่าไหร่” (ขนาด × อายุ) —
       ไฟล์ที่วันที่แก้ไขเชื่อไม่ได้จะถูกกันออกจากรายการนี้<span id="rc-stale"></span></p>
@@ -4557,7 +4620,7 @@ details.dgroup li { padding: 3px 0; overflow-wrap: anywhere; }
   </div>
 
   <!-- 3. where did the space go -->
-  <div class="rc-sec">
+  <div class="rc-sec" data-pane="big">
     <h2>พื้นที่หายไปไหน</h2>
     <p class="desc">แยกตามชนิดไฟล์ เลือกดูเฉพาะไดรฟ์ได้</p>
     <div class="rc-filters">
@@ -4567,7 +4630,7 @@ details.dgroup li { padding: 3px 0; overflow-wrap: anywhere; }
   </div>
 
   <!-- 4. move plan (Phase 3) -->
-  <div class="rc-sec">
+  <div class="rc-sec" data-pane="plan" hidden>
     <h2>แผนย้ายของ</h2>
     <p class="desc">ไดรฟ์ไหนใกล้เต็ม ควรย้ายงานเก่าก้อนไหนไปไดรฟ์ไหน — เลือกเฉพาะโฟลเดอร์ที่นิ่งแล้ว
       (ไฟล์ใหม่สุดเก่ากว่า 1 ปี) จะได้ไม่ไปยุ่งกับงานที่ยังทำอยู่
@@ -4588,7 +4651,7 @@ details.dgroup li { padding: 3px 0; overflow-wrap: anywhere; }
   </div>
 
   <!-- 5. consolidate -->
-  <div class="rc-sec">
+  <div class="rc-sec" data-pane="dup" hidden>
     <h2>งานเดียวกันอยู่หลายไดรฟ์</h2>
     <p class="desc">โฟลเดอร์งานชื่อเดียวกันที่อยู่หลายไดรฟ์ — ดูให้ว่าเป็น
       <b>สำเนาซ้ำ</b> (เก็บลูกเดียวพอ) หรือ <b>งานถูกแบ่ง</b> (ควรรวมไว้ลูกเดียว)
@@ -4598,7 +4661,7 @@ details.dgroup li { padding: 3px 0; overflow-wrap: anywhere; }
   </div>
 
   <!-- 6. duplicates (moved in from the old tab) -->
-  <div class="rc-sec">
+  <div class="rc-sec" data-pane="dup" hidden>
     <h2>ไฟล์ซ้ำข้ามไดรฟ์</h2>
     <p class="desc">เทียบจากชื่อไฟล์ + ขนาดที่ตรงกันเป๊ะใน catalog (ไม่ได้อ่านเนื้อไฟล์
       เพราะไดรฟ์อาจไม่ได้เสียบอยู่) — แปลว่า “แทบจะแน่ใจว่าไฟล์เดียวกัน” ไม่ใช่ “พิสูจน์แล้ว”</p>
@@ -4618,7 +4681,38 @@ details.dgroup li { padding: 3px 0; overflow-wrap: anywhere; }
   </div>
 </section>
 
+<!-- ================= SETTINGS ================= -->
+<section class="view" id="view-settings">
+  <div class="col">
+    <h2 class="group-h">ทั่วไป</h2>
+    <div class="group">
+      <label class="row-set"><span>ตรวจหาเวอร์ชันใหม่อัตโนมัติ</span>
+        <input type="checkbox" class="switch" id="set-update"></label>
+      <div class="row-set"><span>HDDCAT v{{VERSION}}</span>
+        <button class="btn btn-border" id="set-check">เช็คตอนนี้</button></div>
+    </div>
+    <div class="home-panel mcp-panel" id="mcp-panel" hidden>
+      <h2>ถามคลังนี้จาก AI ผู้ช่วย <span class="pill" id="mcp-state"></span></h2>
+      <p class="home-note" style="margin:0 0 12px">ถ้าคุณใช้ <b>Claude</b> อยู่แล้ว ต่อได้ในขั้นตอนเดียว
+        แล้วถามเป็นภาษาคนได้เลยว่า “ไดรฟ์ไหนใกล้เต็ม” หรือ “งานลูกค้ารายนี้อยู่ไดรฟ์ไหน” —
+        ทุกอย่างรันในเครื่องคุณ ไม่มีอะไรถูกส่งออกไปไหน</p>
+      <div class="mcp-row">
+        <code id="mcp-cmd">…</code>
+        <button class="btn btn-border" id="mcp-copy">คัดลอกคำสั่ง</button>
+      </div>
+      <div class="mcp-row" id="mcp-desktop-row" hidden>
+        <span class="home-note">ใช้ Claude Desktop อยู่ ตั้งค่าให้อัตโนมัติได้เลย (สำรองไฟล์เดิมไว้ให้)</span>
+        <button class="btn" id="mcp-desktop">ตั้งค่าให้ Claude Desktop</button>
+      </div>
+      <div id="mcp-msg" class="home-note"></div>
+    </div>
+    <h2 class="group-h">คลังข้อมูล</h2>
+    <div class="group"><div class="row-set"><code>{{DB}}</code></div></div>
+  </div>
+</section>
+
 </main>
+</div>
 
 <script>
 "use strict";
@@ -4699,8 +4793,24 @@ document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", (
   document.querySelectorAll("section.view").forEach(v =>
     v.classList.toggle("active", v.id === "view-" + b.dataset.tab));
   history.replaceState(null, "", "#" + b.dataset.tab);
+  document.body.dataset.tab = b.dataset.tab;
+  showToolbar();
+  window.scrollTo(0, 0);
   if (b.dataset.tab === "reclaim") ensureReclaimLoaded();
 }));
+/* toolbar title + subtitle: one per tab, filled in as data arrives */
+const TITLES = {home: "คลังไฟล์ของคุณ", library: "คลังงาน", drives: "ไดรฟ์",
+  scan: "สแกนไดรฟ์", reclaim: "เคลียร์พื้นที่", settings: "ตั้งค่า"};
+const SUBS = {home: "", library: "", drives: "",
+  scan: "อ่านรายชื่อไฟล์เข้าคลัง ไม่แก้ไขไฟล์ในไดรฟ์",
+  reclaim: "HDDCAT ไม่ลบไฟล์ให้ — ชี้เป้าและทำรายการให้ตรวจก่อนลบเอง",
+  settings: "การอัปเดต และการต่อ AI ผู้ช่วย"};
+function showToolbar() {
+  const tab = document.body.dataset.tab;
+  $("tb-title").textContent = TITLES[tab];
+  $("tb-sub").textContent = SUBS[tab];
+}
+function setSub(tab, text) { SUBS[tab] = text; showToolbar(); }
 function gotoTab(name) { document.querySelector(`.tab-btn[data-tab=${name}]`).click(); }
 
 /* ---------- library ---------- */
@@ -4735,10 +4845,10 @@ function renderLib() {
   }
   body.innerHTML = rows.map((r, i) => `
     <tr class="row" data-i="${i}" data-drive="${esc(r.drive)}" data-folder="${esc(r.folder)}">
-      <td><span class="badge drive">${esc(r.drive)}</span></td>
-      <td class="clip" title="${esc(r.client)}">${r.client === NO_CLIENT ? '<span class="muted">—</span>' : esc(r.client)}</td>
       <td class="clip" title="${esc(r.job)}">${esc(r.job)}</td>
-      <td>${r.dnorm ? esc(r.dnorm) + (r.cal ? ` <span class="badge cal">${esc(r.cal)}</span>` : "") : '<span class="muted">—</span>'}</td>
+      <td class="clip" title="${esc(r.client)}">${r.client === NO_CLIENT ? '<span class="muted">—</span>' : esc(r.client)}</td>
+      <td>${esc(r.drive)}</td>
+      <td class="num muted">${esc(r.myear)}</td>
       <td class="num">${r.count.toLocaleString()}</td>
       <td class="num">${esc(r.size_human)}</td>
     </tr>`).join("");
@@ -4783,6 +4893,16 @@ $("lib-body").addEventListener("click", async e => {
 });
 
 /* live filter + debounced server filename search */
+$("q").addEventListener("input", () => {
+  if ($("q").value && document.body.dataset.tab !== "library") gotoTab("library");
+});
+document.addEventListener("keydown", e => {
+  if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "f") return;
+  e.preventDefault();
+  const tab = document.body.dataset.tab;
+  if (tab === "settings") gotoTab("library");
+  (tab === "home" && !$("home-dash").hidden ? $("home-q") : $("q")).focus();
+});
 let debounceT = null;
 $("q").addEventListener("input", () => {
   renderLib();
@@ -4826,15 +4946,16 @@ async function loadFolders() {
   const drives = [...new Set(ROWS.map(r => r.drive))].sort();
   $("f-drive").innerHTML = `<option value="">ทุกไดรฟ์</option>` +
     drives.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
-  $("lib-sub").textContent = `${ROWS.length.toLocaleString()} งาน · ` +
+  setSub("library", `${ROWS.length.toLocaleString()} งาน · ` +
     `${ROWS.reduce((t, r) => t + r.count, 0).toLocaleString()} ไฟล์ · ` +
-    `${human(ROWS.reduce((t, r) => t + r.size, 0))} — คลิกแถวเพื่อดูไฟล์ข้างใน`;
+    `${human(ROWS.reduce((t, r) => t + r.size, 0))} — คลิกแถวเพื่อดูไฟล์ข้างใน`);
   renderLib();
 }
 
 /* ---------- drives ---------- */
 /* ---------- home dashboard ---------- */
 $("topbar-scan").addEventListener("click", () => gotoTab("scan"));
+$("home-clean").addEventListener("click", () => gotoTab("reclaim"));
 $("home-first-scan").addEventListener("click", () => gotoTab("scan"));
 $("home-first-cat").innerHTML = CAT_LG;
 
@@ -4893,19 +5014,20 @@ function renderHomeStats(drives) {
   if (low) { pill.hidden = false; pill.className = "pill alert"; pill.textContent = `${low} ลูกใกล้เต็ม`; }
   else { pill.hidden = false; pill.className = "pill"; pill.textContent = "ยังมีที่ว่างพอ"; }
 
+  $("clean-title").textContent = low ? `${low} ไดรฟ์ใกล้เต็ม` : "ดูว่าอะไรกินที่";
   const space = $("home-space");
   if (!scored.length) {
     space.innerHTML = `<div class="home-note">ยังไม่มีข้อมูลพื้นที่ว่าง — ข้อมูลจะขึ้นหลังสแกนตอนเสียบไดรฟ์อยู่</div>`;
   } else {
-    space.innerHTML = scored.slice(0, 6).map(({d, pct}) => {
+    space.innerHTML = scored.slice(0, 8).map(({d, pct}) => {
       const cls = freeClass(pct);
       return `<div class="mini-row click" data-drive="${esc(d.label)}">
         <span class="mini-name" title="${esc(d.label)}">${esc(d.label)}</span>
         <span class="mini-bar ${cls}"><i style="width:${(100 - pct).toFixed(1)}%"></i></span>
-        <span class="mini-meta ${cls === "ok" ? "" : cls}">${cls === "bad" ? "⚠ " : ""}ว่าง ${pct.toFixed(0)}%</span>
+        <span class="mini-meta ${cls === "ok" ? "" : cls}">${cls === "bad" ? "⚠ " : ""}ว่าง ${esc(d.free_human)}</span>
       </div>`;
     }).join("") +
-    (scored.length > 6 ? `<div class="home-note">และอีก ${scored.length - 6} ไดรฟ์ — ดูทั้งหมดในแท็บ “ไดรฟ์”</div>` : "");
+    (scored.length > 8 ? `<div class="home-note">และอีก ${scored.length - 8} ไดรฟ์ — ดูทั้งหมดในแท็บ “ไดรฟ์”</div>` : "");
   }
 
   /* --- most recently scanned --- */
@@ -4930,18 +5052,13 @@ async function loadMcpPanel() {
   const box = $("mcp-panel");
   const res = await api("/api/mcp-setup");
   if (!res.ok) return;
-  $("mcp-line").hidden = false;
+  box.hidden = false;
   $("mcp-cmd").textContent = res.cli_command;
   const pill = $("mcp-state");
   if (res.desktop_configured) { pill.textContent = "ต่อ Claude Desktop แล้ว"; pill.hidden = false; }
   else pill.hidden = true;
   $("mcp-desktop-row").hidden = !(res.desktop_installed && !res.desktop_configured);
 }
-$("mcp-toggle").addEventListener("click", e => {
-  const box = $("mcp-panel");
-  box.hidden = !box.hidden;
-  e.target.setAttribute("aria-expanded", String(!box.hidden));
-});
 $("mcp-copy").addEventListener("click", e =>
   copyLines([$("mcp-cmd").textContent], e.target));
 $("mcp-desktop").addEventListener("click", async e => {
@@ -4994,6 +5111,16 @@ $("home-q").addEventListener("input", () => {
    this the slower response repaints the cards with older mount state */
 let drivesSeq = 0;
 
+function renderSideDrives(drives) {
+  const pct = d => d.total_bytes ? d.free_bytes / d.total_bytes * 100 : 101;
+  $("side-drives").innerHTML = drives.slice().sort((a, b) => pct(a) - pct(b)).map(d =>
+    `<button class="side-drive" data-drive="${esc(d.label)}" title="${esc(d.label)}">` +
+    `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5 L14 5 L14 11 L2 11 Z M11 8 L12 8"/></svg><span>${esc(d.label)}</span><i class="${pct(d) < 15 ? "bad" : ""}"></i></button>`).join("");
+  document.querySelectorAll("#side-drives .side-drive").forEach(b => b.addEventListener("click", () => {
+    gotoTab("library"); $("f-drive").value = b.dataset.drive; renderLib();
+  }));
+}
+
 async function loadDrives() {
   const seq = ++drivesSeq;
   const res = await api("/api/drives");
@@ -5010,12 +5137,14 @@ async function loadDrives() {
     el.innerHTML = first + res.drives.map(d =>
       `<option value="${esc(d.label)}">${esc(d.label)}</option>`).join("");
   });
-  $("db-info").textContent =
-    `${res.drives.length} ไดรฟ์ · ${res.drives.reduce((s, d) => s + d.files, 0).toLocaleString()} ไฟล์ใน catalog`;
+  setSub("home", `${res.drives.length} ไดรฟ์ · ` +
+    `${res.drives.reduce((s, d) => s + d.files, 0).toLocaleString()} ไฟล์ · ` +
+    human(res.drives.reduce((s, d) => s + d.bytes, 0)));
   renderHomeStats(res.drives);
   const nLow = res.drives.filter(d => d.total_bytes && d.free_bytes / d.total_bytes < 0.15).length;
-  $("drives-sub").textContent = `${res.drives.length} ลูก` +
-    (nLow ? ` · ${nLow} ลูกใกล้เต็ม` : "") + " — เรียงจากลูกที่ว่างน้อยที่สุด";
+  setSub("drives", `${res.drives.length} ลูกในคลัง` +
+    (nLow ? ` · ${nLow} ลูกใกล้เต็ม` : "") + " — เรียงจากลูกที่ว่างน้อยที่สุด");
+  renderSideDrives(res.drives);
   renderScanRecent(res.drives);
   if (!res.drives.length) {
     $("drive-cards").innerHTML = `<div class="hint">ยังไม่มีไดรฟ์ใน catalog — ไปที่แท็บ "สแกน" เพื่อเริ่ม</div>`;
@@ -5029,18 +5158,21 @@ async function loadDrives() {
     const cls = pct === null ? "" : pct < 15 ? "bad" : pct < 30 ? "warn" : "ok";
     const scanned = d.last_scanned ? new Date(d.last_scanned * 1000).toLocaleString("th-TH") : "-";
     return `<div class="card ${cls === "bad" ? "danger" : ""}" data-label="${esc(d.label)}" style="cursor:pointer">
-      <h3>${esc(d.label)}</h3>
-      ${pct === null ? `<div class="free-line muted">ไม่มีข้อมูลพื้นที่</div>` :
-        `<div class="free-line ${cls}">${cls === "bad" ? "⚠ " : ""}ว่าง ${pct.toFixed(0)}% (${esc(d.free_human)})</div>
-         <div class="bar"><div class="fill" style="width:${usedPct.toFixed(1)}%"></div></div>`}
-      <div class="stats">${d.files.toLocaleString()} ไฟล์ใน catalog · ${esc(d.bytes_human)}<br>
-        ${d.total_bytes ? `ความจุ ${esc(d.total_human)}` : ""}</div>
-      <div class="scanned">สแกนล่าสุด: ${esc(scanned)}</div>
+      <div class="card-head">
+        <span class="card-ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5 L14 5 L14 11 L2 11 Z M11 8 L12 8"/></svg></span>
+        <div class="card-name"><h3>${esc(d.label)}</h3>
+          <div class="scanned">${d.mount ? "เสียบอยู่" : "ไม่ได้เสียบอยู่"}</div></div>
+        ${pct === null ? `<div class="free-line muted">ไม่มีข้อมูลพื้นที่</div>` :
+          `<div class="free-line ${cls}">ว่าง ${pct.toFixed(0)}% (${esc(d.free_human)})</div>`}
+      </div>
+      ${pct === null ? "" : `<div class="bar"><div class="fill" style="width:${usedPct.toFixed(1)}%"></div></div>`}
+      <div class="stats-line"><span>${d.files.toLocaleString()} ไฟล์ · ${esc(d.bytes_human)}</span>
+        <span class="muted">${d.total_bytes ? `ความจุ ${esc(d.total_human)}` : ""}</span></div>
+      <div class="scanned">สแกนล่าสุด ${esc(scanned)}</div>
       <div class="card-go">
         ${d.mount ? `${goBtn(d.label, "", "เปิดไดรฟ์")}
              <span class="scanned clip" title="${esc(d.mount)}">${esc(d.mount)}</span>`
-          : `<span class="scanned">ไม่ได้เสียบอยู่</span>
-             <button class="btn-go" data-teach="${esc(d.label)}">บอกที่อยู่ไดรฟ์</button>`}
+          : `<button class="btn-go" data-teach="${esc(d.label)}">บอกที่อยู่ไดรฟ์</button>`}
       </div>
       <button class="card-del" data-label="${esc(d.label)}">ลบออกจาก catalog</button>
     </div>`;
@@ -5109,7 +5241,6 @@ async function loadDrives() {
 function renderScanRecent(drives) {
   const rows = drives.slice().sort((a, b) => (b.last_scanned || 0) - (a.last_scanned || 0)).slice(0, 6);
   $("scan-recent-panel").hidden = !rows.length;
-  $("scan-cols").classList.toggle("solo", !rows.length);
   $("scan-recent").innerHTML = rows.map(d => `<div class="mini-row">
       <span class="mini-name" title="${esc(d.label)}">${esc(d.label)}</span>
       <span class="mini-meta">${d.files.toLocaleString()} ไฟล์</span>
@@ -5198,8 +5329,6 @@ async function loadReclaimSummary() {
   $("rc-kpi-top").textContent = top ? `${top.label} · ${human(top.bytes)}` : "—";
 
   const shown = res.junk.filter(r => r.files > 0);
-  /* nothing to clean: drop the whole section (a load error keeps it, above) */
-  $("rc-junk-sec").hidden = !shown.length;
   $("rc-junk").innerHTML = shown.length ? shown.map(r => `
     <div class="rc-rule" data-rule="${esc(r.id)}">
       ${rcTierBadge(r.tier)}
@@ -5281,6 +5410,11 @@ function renderByType() {
     </div>`).join("") : `<div class="hint" style="padding:12px 0">ไม่มีข้อมูล</div>`;
 }
 
+document.querySelectorAll(".rc-tabs button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".rc-tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("#view-reclaim .rc-sec").forEach(sec =>
+    sec.hidden = sec.dataset.pane !== b.dataset.pane);
+}));
 $("rc-mode-file").addEventListener("click", () => {
   rcMode = "file";
   $("rc-mode-file").classList.add("on"); $("rc-mode-folder").classList.remove("on");
@@ -5462,6 +5596,20 @@ async function pollJobs() {
 }
 
 /* ---------- drive plug-in watcher ---------- */
+let scanVolsKey = null;
+function renderScanVolumes(vols) {
+  const key = JSON.stringify(vols);
+  if (key === scanVolsKey || !vols.length && scanVolsKey === null) return;
+  scanVolsKey = key;
+  $("scan-vols").innerHTML = vols.length ? vols.map((x, i) =>
+    `<button class="vol" data-i="${i}">${esc(x.name)}</button>`).join("")
+    : `<span class="hint">ยังไม่พบไดรฟ์ — เสียบ HDD แล้วรอสักครู่</span>`;
+  document.querySelectorAll("#scan-vols .vol").forEach(b => b.addEventListener("click", () => {
+    const x = vols[b.dataset.i];
+    $("scan-path").value = x.path;
+    $("scan-label").value = x.known_label || x.name;
+  }));
+}
 let knownVols = null;   // Map(path -> volume obj); null = no baseline yet
 async function pollVolumes() {
   try {
@@ -5478,6 +5626,7 @@ async function pollVolumes() {
       }
       const cur = new Map(v.volumes.map(x => [x.path, x]));
       $("volumes").innerHTML = v.volumes.map(x => `<option value="${esc(x.path)}">`).join("");
+      renderScanVolumes(v.volumes);
       if (knownVols !== null) {
         for (const [p, x] of cur) if (!knownVols.has(p)) showDriveToast(x);
         for (const p of knownVols.keys()) if (!cur.has(p)) removeDriveToast(p);
@@ -5549,6 +5698,7 @@ $("ub-skip").addEventListener("click", async (e) => {
   await api("/api/update", {method: "POST", headers: {"Content-Type": "application/json"},
     body: JSON.stringify({action: "disable"})});
   $("update-banner").hidden = true;
+  loadSettings();
 });
 
 $("ub-apply").addEventListener("click", async () => {
@@ -5584,7 +5734,7 @@ async function pollUpdateJob() {
 }
 
 /* ---------- version chip (manual check) ---------- */
-const VC_LABEL = `HDDCAT v${HDDCAT_VERSION} · เช็คอัปเดต`;
+const VC_LABEL = `v${HDDCAT_VERSION}`;
 function vcReset() {
   const chip = $("version-chip");
   chip.classList.remove("vc-available");
@@ -5617,6 +5767,18 @@ $("version-chip").addEventListener("click", async () => {
   }
 });
 
+/* ---------- settings ---------- */
+async function loadSettings() {
+  const res = await api("/api/update");
+  if (res.ok) $("set-update").checked = !!res.enabled;
+}
+$("set-update").addEventListener("change", async e => {
+  const res = await api("/api/update", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({action: e.target.checked ? "enable" : "disable"})});
+  if (!res.ok) e.target.checked = !e.target.checked;
+});
+$("set-check").addEventListener("click", () => $("version-chip").click());
+
 /* ---------- init ---------- */
 (async () => {
   loadDrives();
@@ -5625,6 +5787,7 @@ $("version-chip").addEventListener("click", async () => {
   pollJobs();
   pollVolumes();
   checkUpdate();
+  loadSettings();
   const h = location.hash.slice(1);
   if (h && document.querySelector('.tab-btn[data-tab="' + h + '"]')) gotoTab(h);
   if (location.hash === "#demo-toast") {
@@ -5708,6 +5871,8 @@ def cmd_serve(args):
                 route = u.path
                 if route == "/":
                     html = INDEX_HTML.replace("{{VERSION}}", __version__)
+                    shown_db = os.path.abspath(db_path).replace(os.path.expanduser("~"), "~", 1)
+                    html = html.replace("{{DB}}", shown_db.replace("&", "&amp;").replace("<", "&lt;"))
                     # same URL every release - a cached page means an updated
                     # HDDCAT keeps serving the previous version's UI
                     self._send(200, html, "text/html; charset=utf-8", no_store=True)
